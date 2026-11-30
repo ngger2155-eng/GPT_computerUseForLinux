@@ -7,7 +7,8 @@ from __future__ import annotations
 from io import BytesIO
 
 import pyautogui
-from mcp.server.fastmcp import FastMCP, Image
+from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.utilities.types import Image
 
 from computer_use import check_coordinates, screen_info
 
