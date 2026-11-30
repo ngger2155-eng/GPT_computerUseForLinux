@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "linux-computer-use": {
+      "type": "stdio",
+      "command": "/home/george/GPT_computerUseForLinux/.venv/bin/python",
+      "args": [
+        "/home/george/GPT_computerUseForLinux/mcp_server.py"
+      ],
+      "cwd": "/home/george/GPT_computerUseForLinux"
+    }
+  }
+}

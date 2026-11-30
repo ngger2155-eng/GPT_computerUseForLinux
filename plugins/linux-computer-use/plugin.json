@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "linux-computer-use",
+  "version": "0.1.0",
+  "description": "Control the local Linux desktop through screen and mouse MCP tools.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true
+    }
+  }
+}

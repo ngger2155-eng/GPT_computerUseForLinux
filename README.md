@@ -46,24 +46,28 @@ python mcp_server.py
 
 The process waits silently for an MCP client over standard input/output. That is expected. Press `Ctrl+C` to stop it when running manually.
 
-## Connect an MCP host
+## Use it from ChatGPT Desktop
 
-Configure your MCP client to launch the server as a local stdio process. Example configuration (replace the paths if your clone is elsewhere):
+This repository includes a local plugin and repo marketplace for ChatGPT Desktop:
 
-```json
-{
-  "mcpServers": {
-    "linux-computer-use": {
-      "command": "/home/george/GPT_computerUseForLinux/.venv/bin/python",
-      "args": [
-        "/home/george/GPT_computerUseForLinux/mcp_server.py"
-      ]
-    }
-  }
-}
+- `plugins/linux-computer-use/plugin.json` identifies the plugin.
+- `plugins/linux-computer-use/mcp.json` tells the desktop host to launch the local Python server over stdio.
+- `.agents/plugins/marketplace.json` makes the plugin discoverable from this repository.
+
+The MCP command is configured for this clone path:
+
+```text
+/home/george/GPT_computerUseForLinux/.venv/bin/python
+/home/george/GPT_computerUseForLinux/mcp_server.py
 ```
 
-Restart or refresh the MCP host after saving its configuration. The host must support local stdio MCP servers. Its process must inherit access to your graphical session's display (including `DISPLAY` and, if needed, `XAUTHORITY`).
+After pulling the repo changes, open this repository in ChatGPT Desktop and restart the app. Open the Plugins Directory, select the local/repo marketplace, and install **Linux Computer Use**. Then start a new desktop chat, select or mention the plugin, and ask it to call `get_screen_info` or `take_screenshot`.
+
+If you cloned the project somewhere else, edit `plugins/linux-computer-use/mcp.json` and replace the paths to Python, `mcp_server.py`, and the working directory with your clone path. The app must run in your logged-in graphical X11 session so it can access the display.
+
+## Configure another MCP host
+
+For an MCP host that accepts local stdio servers directly, use the Python and script paths above as its command and argument. Restart or refresh that host after saving the configuration.
 
 ## Existing console commands
 
