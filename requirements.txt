@@ -1,1 +1,4 @@
 PyAutoGUI>=0.9.54,<1.0
+Pillow>=10.1
+pyscreeze>=0.1.30
+mcp[cli]>=1.28,<2
