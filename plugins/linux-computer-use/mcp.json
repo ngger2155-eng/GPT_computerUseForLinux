@@ -7,7 +7,11 @@
       "args": [
         "/home/george/GPT_computerUseForLinux/mcp_server.py"
       ],
-      "cwd": "/home/george/GPT_computerUseForLinux"
+      "cwd": "/home/george/GPT_computerUseForLinux",
+      "env": {
+        "DISPLAY": ":1",
+        "XAUTHORITY": "/run/user/1000/gdm/Xauthority"
+      }
     }
   }
 }
